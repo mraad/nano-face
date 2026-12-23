@@ -272,6 +272,22 @@ public fixture, and a Mac USB launch returned one face at 0.868 confidence in
 16.4 ms inference through the tunnel. Private apt and prune logs are in
 `.local/` on the Mac.
 
+## Maintenance update (December 23, 2026)
+
+`apt-get upgrade` applied 302 packages, including L4T 39.2.1 to **39.2.2**
+(kernel `6.8.12-1029-tegra`, driver 595.113). After the reboot: bootloader
+39.2.2 on slot B, both slots normal, zero failed units, MAXN_SUPER, CUDA
+initializes, and the face-server tests pass (6 run, 1 skipped).
+
+- **Keep `fwupd` and `udisks2` installed.** The `nvidia-l4t-bootloader`
+  postinst needs both and declares neither; the September prune had removed
+  them. Before an L4T upgrade, `sudo fwupdtool esp-list` must show `/boot/efi`.
+- Not upgraded: 11 JetPack 7.2.2 packages. They move TensorRT 10.16 to 11.4,
+  and engines built for 10 must be rebuilt. Apply with `apt-get dist-upgrade`.
+- `nvpmodel.service` had failed on the boot before the upgrade; it passed after.
+- jtop has a `39.2.2` to `7.2.2` mapping (original: `.before-39.2.2`).
+- Rollback lists: `/root/enabled.before.2026-12-23`, `/root/pkgs.before.2026-12-23`.
+
 ## Maintenance checks
 
 ```bash
