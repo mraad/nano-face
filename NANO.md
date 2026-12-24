@@ -228,7 +228,10 @@ The private Mac backup and validation records are in:
 ```
 
 This mode-0700 directory is Git-ignored and contains credentials/private data.
-Do not commit it. `nano-rootfs.tar.gz` is **78,739,572,901 bytes**, SHA-256:
+Do not commit it. The full backup, `nano-rootfs.tar.gz`, was deleted on
+December 24, 2026, so the old system can no longer be restored. A smaller archive
+of the home folder, without caches, remains there. The deleted file was
+**78,739,572,901 bytes**, SHA-256:
 
 ```text
 0396541e61f8c79a3429fd2cccf2e880b8638fc45e3d6e21ee03b4dbd01e263f
